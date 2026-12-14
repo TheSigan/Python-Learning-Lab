@@ -11,8 +11,7 @@ print(f"Current Directory: {current_directory}")
 # List all files and directories in the current directory
 for item in current_directory.iterdir():
     if item.is_dir():
-        print(f"[FOLDER] {item.name}")
+        print(f"[FOLDER] {item}")
     else:
-        print(f"[FILE] {item.name}")
-
+        print(f"[FILE] {item}")
 
