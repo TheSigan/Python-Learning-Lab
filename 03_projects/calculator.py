@@ -16,9 +16,12 @@ def divide(a, b):
 
     return a / b
 
+def power(a, b):
+        return a ** b
 
 print("STARK LAB CALCULATOR")
 print("10 + 5 =", add(10, 5))
 print("10 - 5 =", subtract(10, 5))
 print("10 * 5 =", multiply(10, 5))
+print("10 ** 5 =", power(10, 5))
 print("10 / 5 =", divide(10, 5))
