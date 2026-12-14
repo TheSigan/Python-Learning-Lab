@@ -17,6 +17,7 @@ My personal Python development and learning repository.
 - `01_basics` - Python fundamentals
 - `02_os_module` - Operating system operations
 - `03_projects` - Practical applications
+- `04_advanced` - Advanced Python topics
 
 ## Author
 
