@@ -14,6 +14,7 @@ for item in current_directory.iterdir():
         print(f"[FOLDER] {item.name}")
     else:
         print(f"[FILE] {item.name}")
+print("======================")
 
 # List all files and directories in the current directory, full path
 for item in current_directory.iterdir():
@@ -21,6 +22,7 @@ for item in current_directory.iterdir():
         print(f"[FOLDER] {item}")
     else:
         print(f"[FILE] {item}")
+print("======================")
 
 # Folders and files count
 folder_count = 0
@@ -34,5 +36,13 @@ for item in current_directory.iterdir():
 
 print(f"\nFolders: {folder_count}")
 print(f"Files: {file_count}")
+print("======================")
 
-# List only files with .py extension
+# List only files with .py extension and how many of them are there
+py_file_count = 0
+for item in current_directory.iterdir():
+    if item.is_file() and item.suffix == ".py":
+        print(f"[Python File] {item.name}")
+        py_file_count += 1
+
+print(f"\nPython Files: {py_file_count}")

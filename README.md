@@ -21,7 +21,7 @@ My personal Python development and learning repository.
 
 ## Author
 
-TheSiganPL
+TheSigan
 
 ## Status
 
