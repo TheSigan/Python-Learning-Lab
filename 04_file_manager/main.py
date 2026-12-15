@@ -56,3 +56,15 @@ print(f"Python Files: {py_file_count}")
 print(f"Total Items: {folder_count + file_count + py_file_count}")
 print("======================")
 
+# Empty folders managment
+item_count = 0
+if not any(current_directory.iterdir()):  # Check if the folder is empty
+    print("The current directory is empty.")
+else:
+    item_count = len(list(current_directory.iterdir()))
+
+for item in current_directory.iterdir():
+    if item.is_dir() and not any(item.iterdir()):
+        print(f"[EMPTY FOLDER] {item.name}")
+        
+print(f"\nTotal Items in Current Directory: {item_count}")
