@@ -46,3 +46,13 @@ for item in current_directory.iterdir():
         py_file_count += 1
 
 print(f"\nPython Files: {py_file_count}")
+print("======================")
+
+# List of all files, directories and files with .py extension in the current directory
+print("\nAll Files and Directories:")
+print(f"Folders: {folder_count}")
+print(f"Files: {file_count}")
+print(f"Python Files: {py_file_count}")
+print(f"Total Items: {folder_count + file_count + py_file_count}")
+print("======================")
+
