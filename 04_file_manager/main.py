@@ -4,10 +4,13 @@ from datetime import datetime
 # Get the current working directory
 current_directory = Path.cwd()
 
+print("======================")
 print("STARK LAB File Manager")
 print("======================")
 
-print(f"Current Directory: {current_directory}")
+print(f"\nCurrent Directory: {current_directory}")
+print("======================")
+
 
 # List all files and directories in the current directory
 for item in current_directory.iterdir():
@@ -87,3 +90,13 @@ for item in current_directory.iterdir():
         print(f"Last Modified: {modified.strftime('%Y-%m-%d %H:%M:%S')}")
         print(f"Last Modified in days: {(datetime.now() - modified).days}")
 print("======================")
+
+# Files sorting by size from largest to smallest, and print the top 5 largest files with their size in KiB
+files = [item for item in current_directory.iterdir() if item.is_file()]
+sorted_files = sorted(files, key=lambda item: item.stat().st_size, reverse=True)
+print("\nTop 5 Largest Files:")
+for item in sorted_files[:5]:
+    file_info = item.stat()
+    print(f"{item.name}: {file_info.st_size / 1024:.2f} KiB")
+print("======================")
+
