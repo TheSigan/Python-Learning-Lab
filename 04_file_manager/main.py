@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import datetime
 
 # Get the current working directory
 current_directory = Path.cwd()
@@ -68,3 +69,21 @@ for item in current_directory.iterdir():
         print(f"[EMPTY FOLDER] {item.name}")
         
 print(f"\nTotal Items in Current Directory: {item_count}")
+print("======================")
+
+# File metadata
+print("\nFile Information:")
+
+for item in current_directory.iterdir():
+    if item.is_file():
+        file_info = item.stat()
+        modified = datetime.fromtimestamp(file_info.st_mtime)
+        file_size = file_info.st_size
+        print(f"\nFile: {item.name}")
+        print(f"File Type: {item.suffix}")
+        print(f"Size: {file_size} bytes")
+        print(f"Size: {file_size / 1024:.2f} KiB")
+        print(f"Size: {file_size / (1024**2):.2f} MiB")
+        print(f"Last Modified: {modified.strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"Last Modified in days: {(datetime.now() - modified).days}")
+print("======================")
