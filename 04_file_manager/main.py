@@ -100,3 +100,14 @@ for item in sorted_files[:5]:
     print(f"{item.name}: {file_info.st_size / 1024:.2f} KiB")
 print("======================")
 
+# Search for a specific file by extension and print the results
+search_extension = '.' + input("\nEnter the file extension to search for (e.g., .txt, .py): ").strip().lstrip(".").lower()
+files_ex = [item for item in current_directory.iterdir() if item.is_file() and item.suffix.lower() == search_extension]
+item_count = 0
+for item in files_ex:
+    print(f"[FILE] {item.name}")
+    item_count += 1
+if not files_ex:
+    print(f"No files found with the extension '{search_extension}'")
+print(f"\nTotal files in Current Directory: {item_count}")
+print("======================")
