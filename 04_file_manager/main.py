@@ -11,7 +11,7 @@ print("======================")
 print(f"\nCurrent Directory: {current_directory}")
 print("======================")
 
-
+'''
 # List all files and directories in the current directory
 for item in current_directory.iterdir():
     if item.is_dir():
@@ -109,5 +109,17 @@ for item in files_ex:
     item_count += 1
 if not files_ex:
     print(f"No files found with the extension '{search_extension}'")
+print(f"\nTotal files in Current Directory: {item_count}")
+print("======================")
+'''
+# Search for a specific file by name and print the results and the total number of files found
+search_name = input("\nEnter the file name to search for (e.g., test.py): ").strip().lower()
+searching_name = [item for item in current_directory.rglob("*") if item.is_file() and search_name in item.name.lower()]
+
+for item in searching_name:
+    print(f"[FILE] {item.name} is located in {item}")
+if not searching_name:
+    print(f"No files found with the name '{search_name}'")
+item_count = len(searching_name)
 print(f"\nTotal files in Current Directory: {item_count}")
 print("======================")
