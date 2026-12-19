@@ -115,9 +115,13 @@ print("======================")
 # Search for a specific file by name and print the results and the total number of files found
 search_name = input("\nEnter the file name to search for (e.g., test.py): ").strip().lower()
 searching_name = [item for item in current_directory.rglob("*") if item.is_file() and search_name in item.name.lower()]
+sorted_files = sorted(searching_name, key=lambda item: item.stat().st_size, reverse=True)
+print(f"\nThis is the first {min(5, len(sorted_files))} results of your search:")
 
-for item in searching_name:
-    print(f"[FILE] {item.name} is located in {item}")
+for item in sorted_files[:5]:
+    file_info = item.stat()
+    file_size = file_info.st_size
+    print(f"[FILE] {item.name} have {file_size / 1024:.2f} KiB and is located in {item}")
 if not searching_name:
     print(f"No files found with the name '{search_name}'")
 item_count = len(searching_name)
