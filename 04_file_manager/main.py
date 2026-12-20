@@ -111,7 +111,7 @@ if not files_ex:
     print(f"No files found with the extension '{search_extension}'")
 print(f"\nTotal files in Current Directory: {item_count}")
 print("======================")
-'''
+
 # Search for a specific file by name and print the results and the total number of files found
 search_name = input("\nEnter the file name to search for (e.g., test.py): ").strip().lower()
 searching_name = [item for item in current_directory.rglob("*") if item.is_file() and search_name in item.name.lower()]
@@ -121,9 +121,38 @@ print(f"\nThis is the first {min(5, len(sorted_files))} results of your search:"
 for item in sorted_files[:5]:
     file_info = item.stat()
     file_size = file_info.st_size
-    print(f"[FILE] {item.name} have {file_size / 1024:.2f} KiB and is located in {item}")
+    print(f"[FILE] {item.name} - {file_size / 1024:.2f} KiB and is located in {item}")
 if not searching_name:
     print(f"No files found with the name '{search_name}'")
 item_count = len(searching_name)
 print(f"\nTotal files in Current Directory: {item_count}")
+print("======================")
+'''
+
+# Folder Creator v1.0
+
+print("\nFolder Creator")
+folder_name = input("\nEnter the name of the new folder: ").strip()
+new_folder = current_directory / folder_name
+
+def check_folder():
+    if not folder_name:
+        print("Folder name cannot be empty.")
+        return False
+    if new_folder.exists() and new_folder.is_dir():
+        print(f"The folder '{folder_name}' already exists.")
+        return False
+
+    if new_folder.exists() and new_folder.is_file():
+        print(f"A file with the name '{folder_name}' already exists.")
+        return False
+
+    print(f"The folder '{folder_name}' does not exist and will be created.")
+    return True
+
+can_create = check_folder()
+if can_create:
+    new_folder.mkdir()
+    print(f"The folder '{folder_name}' has been created in {new_folder.resolve()}.")
+
 print("======================")
