@@ -127,7 +127,6 @@ if not searching_name:
 item_count = len(searching_name)
 print(f"\nTotal files in Current Directory: {item_count}")
 print("======================")
-'''
 
 # Folder Creator v1.0
 
@@ -155,4 +154,47 @@ if can_create:
     new_folder.mkdir()
     print(f"The folder '{folder_name}' has been created in {new_folder.resolve()}.")
 
+print("======================")
+'''
+
+# Folder(s) Creator v2.0
+
+print("\nFolder(s) Creator v2.0")
+project_name = input("\nEnter the name of the new project: ").strip()
+def check_project():
+    if not project_name:
+        print("Project name cannot be empty.")
+        return False
+    else:
+        print(f"The project '{project_name}' will be created.")
+        return True
+
+def create_project_structure(project_name):
+    base_path = current_directory / "Projects" / project_name
+    folders_to_create = [
+        base_path,
+        base_path / "Source",
+        base_path / "Documentation",
+        base_path / "Backup"
+    ]
+    for folder in folders_to_create:
+        if folder.is_dir():
+            print(f"Already exists: {folder.resolve()}")
+        elif folder.is_file():
+            print(f"A file with the name '{folder.name}' already exists at {folder.resolve()}. Cannot create folder.")
+        else:
+            folder.mkdir(parents=True, exist_ok=True)
+            print(f"Created: {folder.resolve()}")
+name = check_project()
+if name:
+    create_project_structure(project_name)
+    print(f"\nProject structure for '{project_name}' has been created.")
+    print("\n[DIR] Projects")
+    print(f"├── [DIR] {project_name}")
+    print(f"│   ├── [DIR] Source")
+    print(f"│   ├── [DIR] Documentation")
+    print(f"│   └── [DIR] Backup")
+
+else:
+    print("Project creation aborted due to invalid project name.")
 print("======================")
