@@ -155,7 +155,7 @@ if can_create:
     print(f"The folder '{folder_name}' has been created in {new_folder.resolve()}.")
 
 print("======================")
-'''
+
 
 # Folder(s) Creator v2.0
 
@@ -198,3 +198,48 @@ if name:
 else:
     print("Project creation aborted due to invalid project name.")
 print("======================")
+'''
+
+# File Renamer v1.0
+
+# working on test_files directory
+print("\nFile Renamer v1.0")
+path = current_directory / "04_file_manager" / "test_files"
+print(f"\nWorking on files with suffix '.txt' in the directory:\n {path.resolve()}")
+print("\nFiles and folders in the directory:")
+
+def list_files_and_folders(directory):
+    for item in directory.rglob('*'):
+        if item.is_dir():
+            print(f"[FOLDER] {item.name}")
+            print(f"Path: {item.resolve()}")
+        else:
+            print(f"[FILE] {item.name}")
+            print(f"Path: {item.resolve()}")
+    print("======================")
+
+def rename_file(old_name, new_name):
+    # Check if the name contain whitespace or is empty
+    if not old_name.strip() or not new_name.strip():
+        print("File names cannot be empty.")
+        return
+    # Check if the old file does not exist or is not a file
+    old_path = path / old_name
+    if not old_path.is_file():
+        print(f"File '{old_name}' does not exist or is not a file.")
+        return
+    # Check if the new file name already exists
+    new_path = path / new_name
+    if new_path.exists():
+        print(f"File '{new_name}' already exists in {path.resolve()}.")
+        return
+
+    # Rename the file
+    old_path.rename(new_path)
+    print(f"File renamed from '{old_name}' to '{new_name}' in {path.resolve()}.")
+
+list_files_and_folders(path)
+old_name = input("\nEnter the current name of the file to rename (with extension): ").strip()
+new_name = input("Enter the new name for the file (with extension): ").strip()
+rename_file(old_name, new_name)
+list_files_and_folders(path)
