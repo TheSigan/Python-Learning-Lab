@@ -170,7 +170,7 @@ def check_project():
         return True
 
 def create_project_structure(project_name):
-    base_path = current_directory / "Projects" / project_name
+    base_path = current_directory / "04_file_manager" / "Projects" / project_name
     folders_to_create = [
         base_path,
         base_path / "Source",
@@ -198,7 +198,7 @@ if name:
 else:
     print("Project creation aborted due to invalid project name.")
 print("======================")
-'''
+
 
 # File Renamer v1.0
 
@@ -243,3 +243,27 @@ old_name = input("\nEnter the current name of the file to rename (with extension
 new_name = input("Enter the new name for the file (with extension): ").strip()
 rename_file(old_name, new_name)
 list_files_and_folders(path)
+'''
+# File Mover v1.0
+path = current_directory / "04_file_manager" / "test_files"
+# moving files from one folder to another folder
+def move_file(file_name, destination_folder):
+    source = path / file_name
+    destination_folder_path = path / destination_folder
+    if not source.is_file():
+        print(f"File '{file_name}' does not exist or is not a file.")
+        return False
+    if not destination_folder_path.is_dir():
+        print(f"Destination folder '{destination_folder}' does not exist or is not a directory.")
+        return False
+    if (destination_folder_path / file_name).exists():
+        print(f"File '{file_name}' already exists in the destination folder '{destination_folder}'.")
+        return False
+
+    source.rename(destination_folder_path / file_name)
+    print(f"File '{file_name}' has been moved to '{destination_folder}'.")
+    return True
+
+file_name = input("\nEnter the name of the file to move (with extension): ").strip()
+destination_folder = input("Enter the name of the destination folder: ").strip()
+move_file(file_name, destination_folder)
