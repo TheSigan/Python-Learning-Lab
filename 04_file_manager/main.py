@@ -243,7 +243,7 @@ old_name = input("\nEnter the current name of the file to rename (with extension
 new_name = input("Enter the new name for the file (with extension): ").strip()
 rename_file(old_name, new_name)
 list_files_and_folders(path)
-'''
+
 # File Mover v1.0
 path = current_directory / "04_file_manager" / "test_files"
 # moving files from one folder to another folder
@@ -267,3 +267,23 @@ def move_file(file_name, destination_folder):
 file_name = input("\nEnter the name of the file to move (with extension): ").strip()
 destination_folder = input("Enter the name of the destination folder: ").strip()
 move_file(file_name, destination_folder)
+'''
+# File Deleter v1.0
+path = current_directory / "04_file_manager" / "test_files"
+
+def delete_file(file_name):
+    file_path = path / file_name
+    if not file_path.is_file():
+        print(f"File '{file_name}' does not exist or is not a file.")
+        return False
+    confirmation = input(f"Are you sure you want to delete '{file_name}'? (yes/no): ").strip().lower()
+    if confirmation == 'yes':
+        file_path.unlink()
+        print(f"File '{file_name}' has been deleted.")
+        return True
+    else:
+        print("File deletion canceled.")
+        return False
+
+file_name = input("\nEnter the name of the file to delete (with extension): ").strip()
+delete_file(file_name)
